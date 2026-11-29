@@ -46,6 +46,9 @@ EXCLUDE = {
     "great-britain",
     # Overseas territories (not in Europe):
     "guadeloupe", "guyane", "martinique", "mayotte", "reunion", "bermuda", "falklands",
+    # Geofabrik's combined US extracts, listed under "us" next to the states they
+    # overlap (run 46251142564 on 29 Nov 2026 planned them as regions, us-west 3.4 GB):
+    "us-midwest", "us-northeast", "us-pacific", "us-south", "us-west",
 }
 
 

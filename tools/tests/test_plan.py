@@ -37,13 +37,15 @@ INDEX = {e["id"]: e for e in [
     entry("us/georgia", "us", "north-america/us/georgia"),
     entry("us/california", "us", "north-america/us/california"),
     entry("us/alaska", "us", "north-america/us/alaska"),
+    entry("us-west", "us", "north-america/us-west"),
+    entry("us-south", "us", "north-america/us-south"),
     entry("canada", "north-america", "north-america/canada"),
 ]}
 SIZES = {
     "europe": 30 * GB, "north-america": 15 * GB, "netherlands": 1.4 * GB, "georgia": 0.1 * GB,
     "germany": 4.4 * GB, "bayern": 0.9 * GB, "berlin": 0.1 * GB, "russia": 3.5 * GB, "turkey": 1.1 * GB,
     "us": 10.9 * GB, "us/georgia": 0.33 * GB, "us/california": 1.2 * GB, "us/alaska": 0.13 * GB,
-    "canada": 4 * GB,
+    "canada": 4 * GB, "us-west": 3.4 * GB, "us-south": 2.9 * GB,
 }
 BY_URL = {e["urls"]["pbf"]: SIZES[rid] for rid, e in INDEX.items()}
 
@@ -64,6 +66,7 @@ def main():
     check(sorted(ids) == sorted(["netherlands", "georgia", "bayern", "berlin", "turkey",
                                  "us-georgia", "us-california", "us-alaska"]), f"regions: {sorted(ids)}")
     check("us" not in ids and "canada" not in ids and "russia" not in ids, "the US comes as its states; Canada and Russia stay out")
+    check("us-west" not in ids and "us-south" not in ids, "Geofabrik's combined US extracts stay out")
     check(all("/" not in i for i in ids), "no region id has a /")
     check(by["us-georgia"]["parent"] == "us" and by["bayern"]["parent"] == "germany", "parents")
     check(by["georgia"]["pbf"].endswith("europe/georgia-latest.osm.pbf") and

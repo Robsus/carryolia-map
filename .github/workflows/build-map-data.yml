@@ -123,11 +123,20 @@ jobs:
       - name: Download ${{ matrix.region.id }} (${{ matrix.region.mb }} MB)
         run: |
           cd "$WORK"
-          for i in 1 2 3; do
-            wget -nv -U "carryolia-map-builder (github.com/${GITHUB_REPOSITORY})" "${{ matrix.region.pbf }}" -O raw.osm.pbf && break
-            sleep 60
-          done
-          wget -nv -U "carryolia-map-builder (github.com/${GITHUB_REPOSITORY})" "${{ matrix.region.poly }}" -O "$REGION.poly"
+          # 29 Nov 2026: Geofabrik refused every connection from some machines for minutes
+          # ("Connection refused" on all its addresses) while others downloaded fine, so
+          # each file is tried 5 times over ~18 minutes before the job gives up.
+          fetch() {
+            for wait in 60 120 300 600 0; do
+              wget -nv -U "carryolia-map-builder (github.com/${GITHUB_REPOSITORY})" "$1" -O "$2" && return 0
+              [ "$wait" = 0 ] && break
+              echo "Download of $1 failed; trying again in $wait s"
+              sleep "$wait"
+            done
+            return 1
+          }
+          fetch "${{ matrix.region.pbf }}" raw.osm.pbf
+          fetch "${{ matrix.region.poly }}" "$REGION.poly"
 
       - name: Filter
         run: |
