@@ -3,9 +3,14 @@
 Decides which Geofabrik extracts are built, from Geofabrik's own index
 (https://download.geofabrik.de/index-v1-nogeom.json).
 
-- Every country Geofabrik lists under Europe, plus INCLUDE (Turkey), minus
-  EXCLUDE (Russia, Ukraine, and Geofabrik's combined extracts such as "alps"
-  or "dach", which would duplicate countries).
+- Every country Geofabrik lists under Europe, plus INCLUDE (Turkey; since
+  game 17.0.3 the United States, which comes as its states), minus EXCLUDE
+  (Russia, Ukraine, and Geofabrik's combined extracts such as "alps" or
+  "dach", which would duplicate countries).
+- Region ids are Geofabrik's, with "/" made "-": the US states are
+  "us/georgia" and so on in Geofabrik's index, which would break file and
+  release names and clash with the country "georgia"; here they are
+  "us-georgia". (No European id has a "/".)
 - An extract bigger than --max-gb is replaced by its subregions (Germany by
   its states, and so on, as deep as needed), so every build job fits on one
   GitHub machine. Overseas territories (France's DOM) are left out.
@@ -29,7 +34,7 @@ from datetime import datetime, timezone
 INDEX_URL = "https://download.geofabrik.de/index-v1-nogeom.json"
 UA = "carryolia-map-builder (github.com/Robsus/carryolia-map)"
 
-INCLUDE = ["turkey"]
+INCLUDE = ["turkey", "us"]
 EXCLUDE = {
     "russia", "ukraine",
     # Combined extracts that overlap the countries:
@@ -57,6 +62,11 @@ def size_of(url, cache={}):
     return cache[url]
 
 
+def region_name(geofabrik_id):
+    """The id used for files and releases: Geofabrik's id with "/" made "-" ("us/georgia" -> "us-georgia")."""
+    return geofabrik_id.replace("/", "-")
+
+
 def day_of(region_id):
     return zlib.crc32(region_id.encode()) % 28 + 1
 
@@ -79,14 +89,15 @@ def plan(index, max_bytes):
             for c in subs:
                 expand(c, path + [rid])
             return
+        name = region_name(rid)
         regions.append({
-            "id": rid,
+            "id": name,
             "name": p.get("name", rid),
-            "parent": "/".join(path) or None,
+            "parent": "/".join(region_name(x) for x in path) or None,
             "pbf": pbf,
             "poly": pbf.replace("-latest.osm.pbf", ".poly"),
             "mb": round(size / 1e6),
-            "day": day_of(rid),
+            "day": day_of(name),
         })
 
     for rid in roots:

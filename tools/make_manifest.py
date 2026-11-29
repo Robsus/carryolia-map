@@ -46,6 +46,28 @@ def read_poly(path):
     return rings
 
 
+def one_side_of_the_dateline(rings):
+    """
+    A region whose outline lies on both sides of the 180th meridian (Alaska's
+    western Aleutians) would get a box over every longitude, and the game
+    would then read that region for places all round the world at its
+    latitudes (Seek, road tiles). Such an outline (outer rings spanning more
+    than 180 degrees of longitude) keeps only the rings on the side of the
+    meridian that holds most of its points; the rest of the region's tiles
+    are still in its archive, the game just doesn't count them as covered.
+    """
+    outer = [r for r in rings if not r["hole"]]
+    lons = [p[1] for r in outer for p in r["pts"]]
+    if not lons or max(lons) - min(lons) <= 180:
+        return rings
+    def side(r):
+        return 1 if sum(p[1] for p in r["pts"]) / len(r["pts"]) >= 0 else -1
+    east = sum(len(r["pts"]) for r in outer if side(r) > 0)
+    west = sum(len(r["pts"]) for r in outer if side(r) < 0)
+    keep = 1 if east >= west else -1
+    return [r for r in rings if side(r) == keep]
+
+
 def simplify(pts, tolerance):
     """Douglas-Peucker in degrees (iterative)."""
     if len(pts) < 4:
@@ -98,7 +120,7 @@ def region_entry(folder, name, repo, tolerance):
         region["seek_index_zoom"] = s.get("seek_index_zoom", 12)
     poly_path = os.path.join(folder, f"{name}.poly")
     if os.path.exists(poly_path):
-        rings = read_poly(poly_path)
+        rings = one_side_of_the_dateline(read_poly(poly_path))
         region["outline"] = [
             {"hole": r["hole"], "ring": [round(v, 5) for p in simplify(r["pts"], tolerance) for v in p]}
             for r in rings
