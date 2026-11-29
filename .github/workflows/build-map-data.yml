@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       regions:
-        description: "today | all | plan | Geofabrik region ids (space-separated)"
+        description: "today | all | plan | region ids (space-separated; a parent builds all its parts, e.g. us = every US state)"
         default: "plan"
       zoom:
         description: "Tile zoom level"

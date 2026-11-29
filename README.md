@@ -6,8 +6,10 @@ instead of asking the public Overpass servers for every spot a player visits.
 ## What is here
 
 - `tools/plan_regions.py`: which Geofabrik extracts are built: every European country
-  plus Turkey, without Russia and Ukraine; big countries are split into Geofabrik's
-  smaller regions. Every region gets its own day of the month for its rebuild.
+  plus Turkey and (since game 17.0.3) the United States, without Russia and Ukraine;
+  big countries are split into Geofabrik's smaller regions (the US into its states,
+  named `us-<state>`, e.g. `us-georgia`). Every region gets its own day of the month
+  for its rebuild.
 - `tools/filters.txt`: what to keep from an OpenStreetMap extract (the same
   objects the game asks Overpass for: buildings and places, resource areas, roads).
 - `tools/build_tiles.py`: turns a filtered extract into PMTiles archives; each
