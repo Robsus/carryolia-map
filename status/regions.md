@@ -1,6 +1,6 @@
 # Map data status
 
-Updated 2026-11-29 13:10 UTC: 155 of 163 regions built. Written by the "Build map data" workflow; every region is rebuilt once a month on its own day.
+Updated 2026-11-29 17:39 UTC: 158 of 158 regions built. Written by the "Build map data" workflow; every region is rebuilt once a month on its own day.
 
 | Region | Release | OSM data of | Archive (MB) | Parts | Monthly day |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -112,23 +112,22 @@ Updated 2026-11-29 13:10 UTC: 155 of 163 regions built. Written by the "Build ma
 | us-california | us-california-2026-11-29-r23 | 2026-11-28 | 2,408 | 2 | 6 |
 | us-colorado | us-colorado-2026-11-29-r23 | 2026-11-28 | 806 | 1 | 2 |
 | us-connecticut | us-connecticut-2026-11-29-r23 | 2026-11-28 | 300 | 1 | 8 |
-| us-delaware | — | — | — | — | 17 |
+| us-delaware | us-delaware-2026-11-29-r23 | 2026-11-28 | 48 | 1 | 17 |
 | us-district-of-columbia | us-district-of-columbia-2026-11-29-r23 | 2026-11-28 | 25 | 1 | 26 |
 | us-florida | us-florida-2026-11-29-r23 | 2026-11-28 | 1,467 | 1 | 15 |
 | us-georgia | us-georgia-2026-11-29-r23 | 2026-11-28 | 712 | 1 | 18 |
 | us-hawaii | us-hawaii-2026-11-29-r23 | 2026-11-28 | 51 | 1 | 10 |
 | us-idaho | us-idaho-2026-11-29-r23 | 2026-11-28 | 560 | 1 | 15 |
 | us-illinois | us-illinois-2026-11-29-r23 | 2026-11-28 | 723 | 1 | 16 |
-| us-indiana | — | — | — | — | 2 |
+| us-indiana | us-indiana-2026-11-29-r23 | 2026-11-28 | 468 | 1 | 2 |
 | us-iowa | us-iowa-2026-11-29-r23 | 2026-11-28 | 308 | 1 | 24 |
-| us-kansas | — | — | — | — | 11 |
-| us-kentucky | — | — | — | — | 28 |
+| us-kansas | us-kansas-2026-11-29-r24 | 2026-11-28 | 359 | 1 | 11 |
+| us-kentucky | us-kentucky-2026-11-29-r23 | 2026-11-28 | 468 | 1 | 28 |
 | us-louisiana | us-louisiana-2026-11-29-r23 | 2026-11-28 | 305 | 1 | 19 |
 | us-maine | us-maine-2026-11-29-r23 | 2026-11-28 | 276 | 1 | 13 |
 | us-maryland | us-maryland-2026-11-29-r23 | 2026-11-28 | 406 | 1 | 10 |
 | us-massachusetts | us-massachusetts-2026-11-29-r23 | 2026-11-28 | 511 | 1 | 20 |
 | us-michigan | us-michigan-2026-11-29-r23 | 2026-11-28 | 764 | 1 | 4 |
-| us-midwest | us-midwest-2026-11-29-r23 | 2026-11-28 | 5,997 | 4 | 10 |
 | us-minnesota | us-minnesota-2026-11-29-r23 | 2026-11-28 | 649 | 1 | 7 |
 | us-mississippi | us-mississippi-2026-11-29-r23 | 2026-11-28 | 247 | 1 | 5 |
 | us-missouri | us-missouri-2026-11-29-r23 | 2026-11-28 | 559 | 1 | 1 |
@@ -139,27 +138,23 @@ Updated 2026-11-29 13:10 UTC: 155 of 163 regions built. Written by the "Build ma
 | us-new-jersey | us-new-jersey-2026-11-29-r23 | 2026-11-28 | 310 | 1 | 26 |
 | us-new-mexico | us-new-mexico-2026-11-29-r23 | 2026-11-28 | 444 | 1 | 13 |
 | us-new-york | us-new-york-2026-11-29-r23 | 2026-11-28 | 900 | 1 | 27 |
-| us-north-carolina | — | — | — | — | 28 |
+| us-north-carolina | us-north-carolina-2026-11-29-r24 | 2026-11-28 | 841 | 1 | 28 |
 | us-north-dakota | us-north-dakota-2026-11-29-r23 | 2026-11-28 | 303 | 1 | 22 |
-| us-northeast | us-northeast-2026-11-29-r23 | 2026-11-28 | 3,491 | 2 | 8 |
 | us-ohio | us-ohio-2026-11-29-r23 | 2026-11-28 | 788 | 1 | 11 |
 | us-oklahoma | us-oklahoma-2026-11-29-r23 | 2026-11-28 | 336 | 1 | 20 |
-| us-oregon | — | — | — | — | 1 |
-| us-pacific | us-pacific-2026-11-29-r23 | 2026-11-28 | 415 | 1 | 12 |
+| us-oregon | us-oregon-2026-11-29-r23 | 2026-11-28 | 834 | 1 | 1 |
 | us-pennsylvania | us-pennsylvania-2026-11-29-r23 | 2026-11-28 | 844 | 1 | 12 |
 | us-puerto-rico | us-puerto-rico-2026-11-29-r23 | 2026-11-28 | 144 | 1 | 18 |
 | us-rhode-island | us-rhode-island-2026-11-29-r23 | 2026-11-28 | 85 | 1 | 1 |
-| us-south | us-south-2026-11-29-r23 | 2026-11-28 | 9,320 | 6 | 27 |
 | us-south-carolina | us-south-carolina-2026-11-29-r23 | 2026-11-28 | 364 | 1 | 4 |
 | us-south-dakota | us-south-dakota-2026-11-29-r23 | 2026-11-28 | 170 | 1 | 15 |
 | us-tennessee | us-tennessee-2026-11-29-r23 | 2026-11-28 | 463 | 1 | 3 |
-| us-texas | — | — | — | — | 10 |
+| us-texas | us-texas-2026-11-29-r23 | 2026-11-28 | 1,660 | 1 | 10 |
 | us-us-virgin-islands | us-us-virgin-islands-2026-11-29-r23 | 2026-11-28 | 6 | 1 | 23 |
 | us-utah | us-utah-2026-11-29-r23 | 2026-11-28 | 449 | 1 | 3 |
 | us-vermont | us-vermont-2026-11-29-r23 | 2026-11-28 | 124 | 1 | 18 |
 | us-virginia | us-virginia-2026-11-29-r23 | 2026-11-28 | 909 | 1 | 16 |
 | us-washington | us-washington-2026-11-29-r23 | 2026-11-28 | 866 | 1 | 26 |
-| us-west | — | — | — | — | 7 |
 | us-west-virginia | us-west-virginia-2026-11-29-r23 | 2026-11-28 | 387 | 1 | 26 |
 | us-wisconsin | us-wisconsin-2026-11-29-r23 | 2026-11-28 | 679 | 1 | 8 |
 | us-wyoming | us-wyoming-2026-11-29-r23 | 2026-11-28 | 429 | 1 | 19 |
