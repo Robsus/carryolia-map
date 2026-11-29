@@ -70,9 +70,16 @@ jobs:
           SELECT: ${{ github.event.inputs.regions || 'today' }}
         run: |
           eval "$ANNOTATE"
-          python tools/plan_regions.py --select "$SELECT" --github-output "$GITHUB_OUTPUT" | tee plan.txt
+          python tools/plan_regions.py --select "$SELECT" --github-output "$GITHUB_OUTPUT" --out regions.json | tee plan.txt
           split -l 45 plan.txt planpart-
           for f in planpart-*; do annotate notice "Plan ($f)" "$f"; done
+      # The full region list, for the manifest job: it then doesn't ask Geofabrik again
+      # (29 Nov 2026: Geofabrik unreachable for minutes at the end of a 7-hour run).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: regions.json
+          retention-days: 7
 
   build:
     needs: plan
@@ -123,11 +130,20 @@ jobs:
       - name: Download ${{ matrix.region.id }} (${{ matrix.region.mb }} MB)
         run: |
           cd "$WORK"
-          for i in 1 2 3; do
-            wget -nv -U "carryolia-map-builder (github.com/${GITHUB_REPOSITORY})" "${{ matrix.region.pbf }}" -O raw.osm.pbf && break
-            sleep 60
-          done
-          wget -nv -U "carryolia-map-builder (github.com/${GITHUB_REPOSITORY})" "${{ matrix.region.poly }}" -O "$REGION.poly"
+          # 29 Nov 2026: Geofabrik refused every connection from some machines for minutes
+          # ("Connection refused" on all its addresses) while others downloaded fine, so
+          # each file is tried 5 times over ~18 minutes before the job gives up.
+          fetch() {
+            for wait in 60 120 300 600 0; do
+              wget -nv -U "carryolia-map-builder (github.com/${GITHUB_REPOSITORY})" "$1" -O "$2" && return 0
+              [ "$wait" = 0 ] && break
+              echo "Download of $1 failed; trying again in $wait s"
+              sleep "$wait"
+            done
+            return 1
+          }
+          fetch "${{ matrix.region.pbf }}" raw.osm.pbf
+          fetch "${{ matrix.region.poly }}" "$REGION.poly"
 
       - name: Filter
         run: |
@@ -173,11 +189,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Get the plan job's region list
+        id: plan_artifact
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: plan
       - name: Collect the newest release of every region
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python tools/plan_regions.py --select plan --out regions.json > /dev/null
+          # The plan job's list; only without it (an older run) is Geofabrik asked again.
+          [ -s regions.json ] || python tools/plan_regions.py --select plan --out regions.json > /dev/null
           python tools/collect_releases.py --repo "$GITHUB_REPOSITORY" --regions regions.json --dist dist --keep 2 --prune
       - name: Write and publish map-data.json
         env:
