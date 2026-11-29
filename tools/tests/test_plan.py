@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Self-test for plan_regions.py and the dateline rule of make_manifest.py, on a
+Self-test for plan_regions.py and the dateline rule of make_manifest.py and the request retries, on a
 made-up Geofabrik index (no download needed).
 
 Usage: python tools/tests/test_plan.py
@@ -82,6 +82,23 @@ def main():
     check(mm.one_side_of_the_dateline(nl) == nl, "any other outline is left as it is")
     west_of_180 = [{"hole": False, "pts": [(51.0, -190.0), (72.0, -190.0), (72.0, -129.0), (51.0, -129.0)]}]
     check(mm.one_side_of_the_dateline(west_of_180) == west_of_180, "one ring past -180 is left as it is")
+
+    # Retries (29 Nov 2026: one "Network is unreachable" stopped a whole run).
+    calls = []
+    def flaky():
+        calls.append(1)
+        if len(calls) < 3:
+            raise OSError(101, "Network is unreachable")
+        return "index"
+    check(pr.with_retries("test", flaky, waits=[0, 0, 0]) == "index" and len(calls) == 3,
+          "a request that fails twice is tried again and succeeds")
+    def broken():
+        raise OSError(101, "Network is unreachable")
+    try:
+        pr.with_retries("test", broken, waits=[0, 0])
+        check(False, "a request that keeps failing still fails in the end")
+    except OSError:
+        check(True, "a request that keeps failing still fails in the end")
 
     print("ALL PASSED" if failures == 0 else f"{failures} FAILED")
     sys.exit(1 if failures else 0)
