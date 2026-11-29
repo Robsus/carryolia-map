@@ -27,6 +27,8 @@ for the workflow: regions (JSON list) and count.
 import argparse
 import json
 import sys
+import time
+import urllib.error
 import urllib.request
 import zlib
 from datetime import datetime, timezone
@@ -47,18 +49,40 @@ EXCLUDE = {
 }
 
 
+# A GitHub machine sometimes has no network for a moment (29 Nov 2026: "[Errno 101]
+# Network is unreachable" on the very first request stopped a whole run), so every
+# request to Geofabrik is tried again a few times, waiting longer each time.
+RETRY_WAITS_S = [5, 15, 30, 60, 120]
+
+
+def with_retries(what, fetch, waits=None):
+    waits = RETRY_WAITS_S if waits is None else waits
+    for attempt in range(len(waits) + 1):
+        try:
+            return fetch()
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            if attempt == len(waits):
+                raise
+            print(f"{what}: {e}; trying again in {waits[attempt]} s", file=sys.stderr, flush=True)
+            time.sleep(waits[attempt])
+
+
 def load_index():
-    req = urllib.request.Request(INDEX_URL, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        doc = json.load(r)
+    def fetch():
+        req = urllib.request.Request(INDEX_URL, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    doc = with_retries("Geofabrik index", fetch)
     return {f["properties"]["id"]: f["properties"] for f in doc["features"]}
 
 
 def size_of(url, cache={}):
     if url not in cache:
-        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            cache[url] = int(r.headers.get("Content-Length", "0"))
+        def fetch():
+            req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return int(r.headers.get("Content-Length", "0"))
+        cache[url] = with_retries(f"size of {url}", fetch)
     return cache[url]
 
 
