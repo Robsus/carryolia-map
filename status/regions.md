@@ -1,6 +1,6 @@
 # Map data status
 
-Updated 2026-11-30 13:17 UTC: 158 of 158 regions built. Written by the "Build map data" workflow; every region is rebuilt once a month on its own day.
+Updated 2026-11-30 14:11 UTC: 158 of 158 regions built. Written by the "Build map data" workflow; every region is rebuilt once a month on its own day.
 
 | Region | Release | OSM data of | Archive (MB) | Parts | Monthly day |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -40,7 +40,7 @@ Updated 2026-11-30 13:17 UTC: 158 of 158 regions built. Written by the "Build ma
 | georgia | georgia-2026-11-30-r25 | 2026-11-29 | 265 | 1 | 15 |
 | greece | greece-2026-11-30-r25 | 2026-11-29 | 1,010 | 1 | 20 |
 | guernsey-jersey | guernsey-jersey-2026-11-30-r25 | 2026-11-29 | 6 | 1 | 17 |
-| hamburg | hamburg-2026-11-19-r21 | 2026-11-18 | 59 | 1 | 12 |
+| hamburg | hamburg-2026-11-30-r25 | 2026-11-29 | 59 | 1 | 12 |
 | haute-normandie | haute-normandie-2026-11-30-r25 | 2026-11-29 | 185 | 1 | 22 |
 | hessen | hessen-2026-11-30-r25 | 2026-11-29 | 540 | 1 | 4 |
 | hungary | hungary-2026-11-30-r25 | 2026-11-29 | 699 | 1 | 24 |
@@ -89,7 +89,7 @@ Updated 2026-11-30 13:17 UTC: 158 of 158 regions built. Written by the "Build ma
 | rheinland-pfalz | rheinland-pfalz-2026-11-30-r25 | 2026-11-29 | 471 | 1 | 8 |
 | rhone-alpes | rhone-alpes-2026-11-30-r25 | 2026-11-29 | 894 | 1 | 15 |
 | romania | romania-2026-11-30-r25 | 2026-11-29 | 1,202 | 1 | 12 |
-| saarland | saarland-2026-11-19-r21 | 2026-11-18 | 82 | 1 | 20 |
+| saarland | saarland-2026-11-30-r25 | 2026-11-29 | 82 | 1 | 20 |
 | sachsen | sachsen-2026-11-30-r25 | 2026-11-29 | 405 | 1 | 27 |
 | sachsen-anhalt | sachsen-anhalt-2026-11-30-r25 | 2026-11-29 | 306 | 1 | 5 |
 | schleswig-holstein | schleswig-holstein-2026-11-30-r25 | 2026-11-29 | 265 | 1 | 7 |
