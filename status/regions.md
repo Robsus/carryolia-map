@@ -1,11 +1,11 @@
 # Map data status
 
-Updated 2026-11-30 08:24 UTC: 158 of 158 regions built. Written by the "Build map data" workflow; every region is rebuilt once a month on its own day.
+Updated 2026-11-30 13:17 UTC: 158 of 158 regions built. Written by the "Build map data" workflow; every region is rebuilt once a month on its own day.
 
 | Region | Release | OSM data of | Archive (MB) | Parts | Monthly day |
 | --- | --- | --- | ---: | ---: | ---: |
 | albania | albania-2026-11-30-r25 | 2026-11-29 | 179 | 1 | 12 |
-| alsace | alsace-2026-11-19-r21 | 2026-11-18 | 211 | 1 | 23 |
+| alsace | alsace-2026-11-30-r25 | 2026-11-29 | 211 | 1 | 23 |
 | andorra | andorra-2026-11-30-r25 | 2026-11-29 | 7 | 1 | 14 |
 | aquitaine | aquitaine-2026-11-30-r25 | 2026-11-29 | 569 | 1 | 14 |
 | austria | austria-2026-11-30-r25 | 2026-11-29 | 1,463 | 1 | 20 |
@@ -19,7 +19,7 @@ Updated 2026-11-30 08:24 UTC: 158 of 158 regions built. Written by the "Build ma
 | berlin | berlin-2026-11-30-r25 | 2026-11-29 | 105 | 1 | 18 |
 | bosnia-herzegovina | bosnia-herzegovina-2026-11-30-r25 | 2026-11-29 | 537 | 1 | 7 |
 | bourgogne | bourgogne-2026-11-30-r25 | 2026-11-29 | 414 | 1 | 7 |
-| brandenburg | brandenburg-2026-11-19-r21 | 2026-11-18 | 469 | 1 | 22 |
+| brandenburg | brandenburg-2026-11-30-r25 | 2026-11-29 | 470 | 1 | 22 |
 | bremen | bremen-2026-11-30-r25 | 2026-11-29 | 28 | 1 | 11 |
 | bretagne | bretagne-2026-11-30-r25 | 2026-11-29 | 546 | 1 | 7 |
 | bulgaria | bulgaria-2026-11-30-r25 | 2026-11-29 | 509 | 1 | 12 |
@@ -30,7 +30,7 @@ Updated 2026-11-30 08:24 UTC: 158 of 158 regions built. Written by the "Build ma
 | croatia | croatia-2026-11-30-r25 | 2026-11-29 | 473 | 1 | 15 |
 | cyprus | cyprus-2026-11-30-r25 | 2026-11-29 | 81 | 1 | 11 |
 | czech-republic | czech-republic-2026-11-30-r25 | 2026-11-29 | 1,438 | 1 | 28 |
-| denmark | denmark-2026-11-21-r21 | 2026-11-20 | 811 | 1 | 9 |
+| denmark | denmark-2026-11-30-r25 | 2026-11-29 | 811 | 1 | 9 |
 | dolnoslaskie | dolnoslaskie-2026-11-30-r25 | 2026-11-29 | 324 | 1 | 22 |
 | england | england-2026-11-30-r25 | 2026-11-29 | 2,750 | 2 | 12 |
 | estonia | estonia-2026-11-30-r25 | 2026-11-29 | 390 | 1 | 8 |
@@ -45,16 +45,16 @@ Updated 2026-11-30 08:24 UTC: 158 of 158 regions built. Written by the "Build ma
 | hessen | hessen-2026-11-30-r25 | 2026-11-29 | 540 | 1 | 4 |
 | hungary | hungary-2026-11-30-r25 | 2026-11-29 | 699 | 1 | 24 |
 | iceland | iceland-2026-11-30-r25 | 2026-11-29 | 153 | 1 | 26 |
-| ile-de-france | ile-de-france-2026-11-19-r21 | 2026-11-18 | 438 | 1 | 20 |
+| ile-de-france | ile-de-france-2026-11-30-r25 | 2026-11-29 | 439 | 1 | 20 |
 | ireland-and-northern-ireland | ireland-and-northern-ireland-2026-11-30-r25 | 2026-11-29 | 799 | 1 | 16 |
 | isle-of-man | isle-of-man-2026-11-30-r25 | 2026-11-29 | 12 | 1 | 7 |
 | isole | isole-2026-11-30-r25 | 2026-11-29 | 437 | 1 | 27 |
 | kosovo | kosovo-2026-11-30-r25 | 2026-11-29 | 81 | 1 | 5 |
 | kujawsko-pomorskie | kujawsko-pomorskie-2026-11-30-r25 | 2026-11-29 | 226 | 1 | 23 |
 | languedoc-roussillon | languedoc-roussillon-2026-11-30-r25 | 2026-11-29 | 500 | 1 | 1 |
-| latvia | latvia-2026-11-19-r21 | 2026-11-18 | 396 | 1 | 11 |
+| latvia | latvia-2026-11-30-r25 | 2026-11-29 | 397 | 1 | 11 |
 | liechtenstein | liechtenstein-2026-11-30-r25 | 2026-11-29 | 5 | 1 | 16 |
-| limousin | limousin-2026-11-19-r21 | 2026-11-18 | 223 | 1 | 6 |
+| limousin | limousin-2026-11-30-r25 | 2026-11-29 | 223 | 1 | 6 |
 | lithuania | lithuania-2026-11-30-r25 | 2026-11-29 | 501 | 1 | 3 |
 | lodzkie | lodzkie-2026-11-30-r25 | 2026-11-29 | 261 | 1 | 2 |
 | lorraine | lorraine-2026-11-30-r25 | 2026-11-29 | 326 | 1 | 8 |
@@ -62,30 +62,30 @@ Updated 2026-11-30 08:24 UTC: 158 of 158 regions built. Written by the "Build ma
 | lubuskie | lubuskie-2026-11-30-r25 | 2026-11-29 | 149 | 1 | 26 |
 | luxembourg | luxembourg-2026-11-30-r25 | 2026-11-29 | 77 | 1 | 26 |
 | macedonia | macedonia-2026-11-30-r25 | 2026-11-29 | 110 | 1 | 28 |
-| malopolskie | malopolskie-2026-11-19-r21 | 2026-11-18 | 338 | 1 | 9 |
+| malopolskie | malopolskie-2026-11-30-r25 | 2026-11-29 | 338 | 1 | 9 |
 | malta | malta-2026-11-30-r25 | 2026-11-29 | 10 | 1 | 12 |
 | mazowieckie | mazowieckie-2026-11-30-r25 | 2026-11-29 | 556 | 1 | 3 |
-| mecklenburg-vorpommern | mecklenburg-vorpommern-2026-11-19-r21 | 2026-11-18 | 256 | 1 | 9 |
+| mecklenburg-vorpommern | mecklenburg-vorpommern-2026-11-30-r25 | 2026-11-29 | 256 | 1 | 9 |
 | midi-pyrenees | midi-pyrenees-2026-11-30-r25 | 2026-11-29 | 691 | 1 | 8 |
 | moldova | moldova-2026-11-30-r25 | 2026-11-29 | 229 | 1 | 8 |
-| monaco | monaco-2026-11-19-r21 | 2026-11-18 | 1 | 1 | 2 |
+| monaco | monaco-2026-11-30-r25 | 2026-11-29 | 1 | 1 | 2 |
 | montenegro | montenegro-2026-11-30-r25 | 2026-11-29 | 121 | 1 | 7 |
 | netherlands | netherlands-2026-11-30-r25 | 2026-11-29 | 1,957 | 2 | 1 |
 | niedersachsen | niedersachsen-2026-11-30-r25 | 2026-11-29 | 842 | 1 | 16 |
 | nord-est | nord-est-2026-11-30-r25 | 2026-11-29 | 1,120 | 1 | 8 |
-| nord-ovest | nord-ovest-2026-11-19-r21 | 2026-11-18 | 1,052 | 1 | 5 |
+| nord-ovest | nord-ovest-2026-11-30-r25 | 2026-11-29 | 1,053 | 1 | 5 |
 | nord-pas-de-calais | nord-pas-de-calais-2026-11-30-r25 | 2026-11-29 | 374 | 1 | 26 |
 | nordrhein-westfalen | nordrhein-westfalen-2026-11-30-r25 | 2026-11-29 | 1,327 | 1 | 18 |
 | norway | norway-2026-11-30-r25 | 2026-11-29 | 3,244 | 2 | 2 |
 | opolskie | opolskie-2026-11-30-r25 | 2026-11-29 | 113 | 1 | 9 |
 | pays-de-la-loire | pays-de-la-loire-2026-11-30-r25 | 2026-11-29 | 612 | 1 | 25 |
 | picardie | picardie-2026-11-30-r25 | 2026-11-29 | 263 | 1 | 17 |
-| podkarpackie | podkarpackie-2026-11-19-r21 | 2026-11-18 | 291 | 1 | 25 |
+| podkarpackie | podkarpackie-2026-11-30-r25 | 2026-11-29 | 292 | 1 | 25 |
 | podlaskie | podlaskie-2026-11-30-r25 | 2026-11-29 | 199 | 1 | 1 |
 | poitou-charentes | poitou-charentes-2026-11-30-r25 | 2026-11-29 | 380 | 1 | 5 |
 | pomorskie | pomorskie-2026-11-30-r25 | 2026-11-29 | 230 | 1 | 28 |
 | portugal | portugal-2026-11-30-r25 | 2026-11-29 | 893 | 1 | 19 |
-| provence-alpes-cote-d-azur | provence-alpes-cote-d-azur-2026-11-19-r21 | 2026-11-18 | 620 | 1 | 8 |
+| provence-alpes-cote-d-azur | provence-alpes-cote-d-azur-2026-11-30-r25 | 2026-11-29 | 621 | 1 | 8 |
 | rheinland-pfalz | rheinland-pfalz-2026-11-30-r25 | 2026-11-29 | 471 | 1 | 8 |
 | rhone-alpes | rhone-alpes-2026-11-30-r25 | 2026-11-29 | 894 | 1 | 15 |
 | romania | romania-2026-11-30-r25 | 2026-11-29 | 1,202 | 1 | 12 |
@@ -101,7 +101,7 @@ Updated 2026-11-30 08:24 UTC: 158 of 158 regions built. Written by the "Build ma
 | spain | spain-2026-11-30-r25 | 2026-11-29 | 3,644 | 2 | 25 |
 | sud | sud-2026-11-30-r25 | 2026-11-29 | 905 | 1 | 26 |
 | sweden | sweden-2026-11-30-r25 | 2026-11-29 | 3,355 | 2 | 8 |
-| swietokrzyskie | swietokrzyskie-2026-11-19-r21 | 2026-11-18 | 175 | 1 | 14 |
+| swietokrzyskie | swietokrzyskie-2026-11-30-r25 | 2026-11-29 | 176 | 1 | 14 |
 | switzerland | switzerland-2026-11-30-r25 | 2026-11-29 | 858 | 1 | 22 |
 | thueringen | thueringen-2026-11-30-r25 | 2026-11-29 | 288 | 1 | 1 |
 | turkey | turkey-2026-11-30-r25 | 2026-11-29 | 2,081 | 2 | 12 |
@@ -117,7 +117,7 @@ Updated 2026-11-30 08:24 UTC: 158 of 158 regions built. Written by the "Build ma
 | us-florida | us-florida-2026-11-30-r25 | 2026-11-29 | 1,467 | 1 | 15 |
 | us-georgia | us-georgia-2026-11-30-r25 | 2026-11-29 | 712 | 1 | 18 |
 | us-hawaii | us-hawaii-2026-11-30-r25 | 2026-11-29 | 51 | 1 | 10 |
-| us-idaho | us-idaho-2026-11-29-r23 | 2026-11-28 | 560 | 1 | 15 |
+| us-idaho | us-idaho-2026-11-30-r25 | 2026-11-29 | 560 | 1 | 15 |
 | us-illinois | us-illinois-2026-11-30-r25 | 2026-11-29 | 724 | 1 | 16 |
 | us-indiana | us-indiana-2026-11-30-r25 | 2026-11-29 | 468 | 1 | 2 |
 | us-iowa | us-iowa-2026-11-30-r25 | 2026-11-29 | 308 | 1 | 24 |
@@ -157,7 +157,7 @@ Updated 2026-11-30 08:24 UTC: 158 of 158 regions built. Written by the "Build ma
 | us-washington | us-washington-2026-11-30-r25 | 2026-11-29 | 866 | 1 | 26 |
 | us-west-virginia | us-west-virginia-2026-11-30-r25 | 2026-11-29 | 387 | 1 | 26 |
 | us-wisconsin | us-wisconsin-2026-11-30-r25 | 2026-11-29 | 679 | 1 | 8 |
-| us-wyoming | us-wyoming-2026-11-29-r23 | 2026-11-28 | 429 | 1 | 19 |
+| us-wyoming | us-wyoming-2026-11-30-r25 | 2026-11-29 | 429 | 1 | 19 |
 | wales | wales-2026-11-30-r25 | 2026-11-29 | 295 | 1 | 1 |
 | warminsko-mazurskie | warminsko-mazurskie-2026-11-30-r25 | 2026-11-29 | 222 | 1 | 3 |
 | wielkopolskie | wielkopolskie-2026-11-30-r25 | 2026-11-29 | 327 | 1 | 12 |
