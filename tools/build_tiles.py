@@ -385,6 +385,10 @@ SEEK_TYPES = [
 ]
 SEEK_CODE = {name: i + 1 for i, name in enumerate(SEEK_TYPES)}
 
+# The game's CivicConfig.CHURCH_RELIGIONS / CHURCH_BUILDINGS (since game 17.0.7: mosques and temples).
+CHURCH_RELIGIONS = {"christian", "muslim", "buddhist", "hindu", "shinto", "jain", "sikh", "taoist"}
+CHURCH_BUILDINGS = {"church", "chapel", "cathedral", "mosque", "temple"}
+
 
 def seek_matches(tags, osm_type):
     """The kinds of SeekConfig.FILTERS this object matches, each with its block:
@@ -438,7 +442,9 @@ def seek_matches(tags, osm_type):
         point("BICYCLE_PARKING")
     if industrial == "scrap_yard" or (amenity == "recycling" and g("recycling_type") == "centre"):
         point("SCRAPYARD")
-    if (amenity == "place_of_worship" and g("religion") == "christian") or building in ("church", "chapel", "cathedral"):
+    # Since game 17.0.7 mosques and temples count as churches too (CivicConfig.CHURCH_RELIGIONS /
+    # CHURCH_BUILDINGS; older games simply get a few more candidates).
+    if (amenity == "place_of_worship" and g("religion") in CHURCH_RELIGIONS) or building in CHURCH_BUILDINGS:
         point("CHURCH")
     if shop is not None or building in ("retail", "commercial"):
         point("SHOP")
