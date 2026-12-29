@@ -1,6 +1,6 @@
 # Map data status
 
-Updated 2026-11-30 14:11 UTC: 158 of 158 regions built. Written by the "Build map data" workflow; every region is rebuilt once a month on its own day.
+Updated 2026-12-29 16:34 UTC: 158 of 158 regions built. Written by the "Build map data" workflow; every region is rebuilt once a month on its own day.
 
 | Region | Release | OSM data of | Archive (MB) | Parts | Monthly day |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -70,7 +70,7 @@ Updated 2026-11-30 14:11 UTC: 158 of 158 regions built. Written by the "Build ma
 | moldova | moldova-2026-11-30-r25 | 2026-11-29 | 229 | 1 | 8 |
 | monaco | monaco-2026-11-30-r25 | 2026-11-29 | 1 | 1 | 2 |
 | montenegro | montenegro-2026-11-30-r25 | 2026-11-29 | 121 | 1 | 7 |
-| netherlands | netherlands-2026-11-30-r25 | 2026-11-29 | 1,957 | 2 | 1 |
+| netherlands | netherlands-2026-12-29-r27 | 2026-12-28 | 1,962 | 2 | 1 |
 | niedersachsen | niedersachsen-2026-11-30-r25 | 2026-11-29 | 842 | 1 | 16 |
 | nord-est | nord-est-2026-11-30-r25 | 2026-11-29 | 1,120 | 1 | 8 |
 | nord-ovest | nord-ovest-2026-11-30-r25 | 2026-11-29 | 1,053 | 1 | 5 |
