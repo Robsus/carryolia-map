@@ -222,6 +222,12 @@ def make_map():
         m.node(lat, lon, {"amenity": "bar"})
     lat, lon = rnd()
     m.way(ring(lat, lon, 10, 4), {"amenity": "bar", "building": "yes"}, closed=True)  # "p" (building)
+    # Game 23.0.6: statues ("s"), also one that is a building ("p"), and a work of art that is no statue (not kept).
+    for tags in ({"tourism": "artwork", "artwork_type": "statue", "name": "Statue"}, {"historic": "memorial", "memorial": "statue"},
+                 {"historic": "memorial", "memorial:type": "statue"}, {"historic": "monument", "monument": "statue"},
+                 {"building": "yes", "artwork_type": "statue"}, {"tourism": "artwork", "artwork_type": "mural"}):
+        lat, lon = rnd()
+        m.node(lat, lon, tags)
     for _ in range(5):  # game 5.0.13: ice cream parlours ("x")
         lat, lon = rnd()
         m.node(lat, lon, {"amenity": "ice_cream"})
@@ -395,7 +401,7 @@ def archive_around(tiles, lat, lon, radius):
     found = {}
     for t in tiles_for_box(s, w, n_, e):
         for el in tiles.get(t, []):
-            if not any(x in el["k"] for x in ("p", "q", "v", "w", "x", "a")):
+            if not any(x in el["k"] for x in ("p", "q", "v", "w", "x", "s", "a")):
                 continue
             if el["t"] == "n":
                 d = line_dist(lat, lon, el["c"])
@@ -502,6 +508,16 @@ def main():
         want_kind = "p" if "shop" in el["tags"] else "x"
         assert el["k"] == want_kind, f"{k}: kind {el['k']}, expected {want_kind}"
         assert "c" in el, f"{k}: no centre"
+    # Game 23.0.6: statues are "s", unless older games know the object already ("p"); murals aren't sent.
+    statues = [el for el in by_key.values() if bt.is_statue(el["tags"])]
+    assert len(statues) == 5, f"statues: {len(statues)}"
+    for el in statues:
+        assert el["k"] == ("p" if "building" in el["tags"] else "s"), f"statue {el['id']}: kind {el['k']}"
+        assert "c" in el, f"statue {el['id']}: no centre"
+        # Games before 23.0.6 only look for these letters.
+        assert "building" in el["tags"] or not set(el["k"]) & set("pqvwxar"), f"statue {el['id']} visible to older games"
+    assert not any(el["tags"].get("artwork_type") == "mural" for el in by_key.values()), "murals are not kept"
+    print("statues: ok")
     shops171 = [el for el in by_key.values() if el["tags"].get("shop") in ("perfumery", "shoes", "mobile_phone", "telecommunication", "electronics")]
     assert len(shops171) == 5 and all(el["k"] == "p" for el in shops171), "1.7.1 shops are plain points"
     motorway = [k for k in by_key if k[0] == "w" and by_key[k]["tags"].get("highway") == "motorway"]
@@ -538,7 +554,7 @@ def main():
         lat, lon = offset(LAT0, LON0, random.uniform(-6500, 6500), random.uniform(-6500, 6500))
         radius = random.choice([150, 200, 250, 600, 2000])
         want = {k for k, (kind, flat, lines) in expected.items()
-                if any(x in kind for x in ("p", "q", "v", "w", "x", "a")) and obj_dist(lat, lon, flat, lines) <= radius}
+                if any(x in kind for x in ("p", "q", "v", "w", "x", "s", "a")) and obj_dist(lat, lon, flat, lines) <= radius}
         got = archive_around(tiles, lat, lon, radius)
         missing = want - set(got)
         extra = set(got) - want
@@ -577,7 +593,7 @@ def main():
     assert summary.get("seek_index") == bt.SEEK_INDEX_VERSION, "summary without seek_index"
     centres = {}
     for k, (kind, flat, lines) in expected.items():
-        if not any(x in kind for x in ("p", "q", "v", "w", "x", "a")):
+        if not any(x in kind for x in ("p", "q", "v", "w", "x", "s", "a")):
             continue
         if k[0] == "n":
             centres[k] = flat[:2]
