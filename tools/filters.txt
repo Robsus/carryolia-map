@@ -27,6 +27,11 @@ n/place=village,town,city
 # They never go into the tiles themselves.
 n/addr:housenumber
 nwr/tourism=museum
+# Since game 23.0.6 (marker letter "s"): statues.
+nwr/artwork_type=statue
+nwr/memorial=statue
+nwr/memorial:type=statue
+nwr/monument=statue
 nwr/man_made=windmill,works,petroleum_well,storage_tank
 nwr/craft=bakery,sawmill,carpenter,tailor,blacksmith,metal_construction,welder
 nwr/industrial=mine,refinery,oil,petroleum,scrap_yard

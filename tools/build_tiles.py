@@ -29,6 +29,9 @@ the Overpass answer it used to get (see the app's MapDataArchive):
             x = discovery points block, objects the game asks for since 5.0.13
                 (ice cream parlours mapped as amenity=ice_cream: QUERY_POINTS_5013),
                 skipped by older versions like "q". An object that is also "p" is only "p".
+            s = discovery points block, objects the game asks for since 23.0.6
+                (statues: STATUE_TAGS), skipped by older versions like "q". An object
+                that is also "p" is only "p".
             a = discovery areas block ("out tags geom")
             r = roads (RoadRepository, "out body" + nodes); since game 10.0.4 also
                 short ferry ways (route=ferry, see MAX_FERRY_METERS), which older
@@ -158,6 +161,9 @@ AMENITY_POINTS_197 = {"bar"}
 # Since game 5.0.13 (letter "x", see above): ice cream parlours (amenity=ice_cream;
 # shop=ice_cream is a "p" like every shop).
 AMENITY_POINTS_5013 = {"ice_cream"}
+# Since game 23.0.6 (letter "s", see above): statues. OSM has one main tag for a statue
+# as a work of art and one for a statue of somebody remembered; the others are older ways.
+STATUE_TAGS = (("artwork_type", "statue"), ("memorial", "statue"), ("memorial:type", "statue"), ("monument", "statue"))
 MAN_MADE_POINTS = {"windmill", "works", "petroleum_well"}
 TANK_CONTENTS = {"oil", "fuel", "diesel"}
 CRAFT_POINTS = {"bakery", "sawmill", "carpenter", "tailor", "blacksmith", "metal_construction", "welder"}
@@ -269,8 +275,12 @@ def is_point_5013(tags, osm_type):
     return tags.get("amenity") in AMENITY_POINTS_5013 and not is_point(tags, osm_type)
 
 
+def is_statue(tags):
+    return any(tags.get(key) == value for key, value in STATUE_TAGS)
+
+
 # Letters of the discovery's points block (the "p" block and its later additions).
-POINT_LETTERS = ("p", "q", "v", "w", "x")
+POINT_LETTERS = ("p", "q", "v", "w", "x", "s")
 
 
 def has_point_letter(kind):
@@ -278,7 +288,12 @@ def has_point_letter(kind):
 
 
 def point_kind(tags, osm_type):
-    """"p", "q", "v", "w", "x" or "" for the discovery's points block."""
+    """"p", "q", "v", "w", "x", "s" or "" for the discovery's points block."""
+    return point_kind_before_2306(tags, osm_type) or ("s" if is_statue(tags) else "")
+
+
+def point_kind_before_2306(tags, osm_type):
+    """The letters older games know: "p", "q", "v", "w", "x" or ""."""
     if is_point(tags, osm_type):
         return "p"
     if is_point_135(tags, osm_type):
@@ -382,6 +397,8 @@ SEEK_TYPES = [
     # is_ferry()), so the game can load the ferries within 5 km of its bases
     # without reading every tile there. Index only (see FERRIES IN THE INDEX).
     "FERRY",
+    # Since game 23.0.6: statues (STATUE_TAGS), new in the tiles (letter "s").
+    "STATUE",
 ]
 SEEK_CODE = {name: i + 1 for i, name in enumerate(SEEK_TYPES)}
 
@@ -549,6 +566,9 @@ def seek_matches(tags, osm_type):
     # Since game 6.0.17.
     if shop == "chemist":
         point("CHEMIST")
+    # Since game 23.0.6.
+    if is_statue(tags):
+        point("STATUE")
     return out
 
 
